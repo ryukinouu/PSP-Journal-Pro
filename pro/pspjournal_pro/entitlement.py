@@ -1,9 +1,9 @@
 # Part of PSP-Journal Pro. Copyright (C) 2026 Mahir Hassan. All rights reserved.
 # Not covered by the licence of the files outside this folder.
-"""Raven Suite Pro: is making catalogs switched on for this computer?
+"""Raven Suite Pro: are comics switched on for this computer?
 
-Catalogs are part of Raven Suite Pro, the thank-you for people who support
-the project.  A supporter enters their key once in Raven Suite (the hub that
+Manga and webtoons are part of Raven Suite Pro, the thank-you for people who
+support the project.  A supporter enters their key once in Raven Suite (the hub that
 installs PSP-Journal); Raven Suite then keeps a small signed file,
 ``entitlement.json``, that names this computer and the features and is good
 for 30 days.  Here that file is only read and its signature checked: nothing
@@ -52,7 +52,7 @@ from typing import Callable, Optional
 
 from pspjournal.paths import user_config_dir
 
-__all__ = ["CATALOGS", "COMICS", "Entitlement", "catalogs_allowed", "check_entitlement",
+__all__ = ["CATALOGS", "COMICS", "Entitlement", "check_entitlement",
            "comics_allowed", "device_id", "ed25519_verify", "entitlement_path", "pro_message"]
 
 CATALOGS = "read.catalogs"
@@ -291,11 +291,6 @@ def _this_computer() -> Entitlement:
     return check_entitlement(text, device_id(guid), int(time.time()), PUBLIC_KEY)
 
 
-def catalogs_allowed() -> bool:
-    """True if this computer's Raven Suite Pro includes catalogs."""
-    return _this_computer().has(CATALOGS)
-
-
 def comics_allowed() -> bool:
     """True if this computer's Raven Suite Pro includes manga and webtoons.
 
@@ -306,8 +301,8 @@ def comics_allowed() -> bool:
     return found.has(COMICS) or found.has(CATALOGS)
 
 
-def pro_message(what: str = "Catalogs") -> str:
-    """What to tell someone who asked for a catalog (or for ``what``) without
+def pro_message(what: str = "Manga and webtoons") -> str:
+    """What to tell someone who asked for a comic (or for ``what``) without
     Pro on this computer."""
     found = _this_computer()
     start = (f"{what} are part of Raven Suite Pro, the thank-you for people who support the "

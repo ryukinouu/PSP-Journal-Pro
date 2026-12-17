@@ -11,16 +11,13 @@ from pspjournal import __version__
 from pspjournal.library import reader_is_pro, reader_version, version_tuple
 
 from . import reader
-from .catalog import MAX_PAGES
 from .comicpack import ComicOptions
 from .comicpack import self_test as comics_self_test
 
 __all__ = ["USAGE", "add_arguments", "job_options", "self_test"]
 
 USAGE = ("A comic (a manga, a manhwa, a manhua, a webtoon) goes the same way as a book: a CBZ file, "
-         "or a folder of pictures or of chapters; --reading says how it is read. A link to a page that "
-         "lists works makes a catalog for the reader's Browse screen, of as many of its pages as "
-         "--pages says, and --requests fetches the stories that were asked for there.")
+         "or a folder of pictures or of chapters; --reading says how it is read.")
 
 
 def add_arguments(parser: argparse.ArgumentParser) -> None:
@@ -28,15 +25,12 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
                         help="how a comic is read: down (a webtoon's strip), rtl (a manga's pages, "
                              "right to left) or ltr (pages left to right). auto goes by the file "
                              "and its pictures (default)")
-    parser.add_argument("--pages", type=int, default=5, metavar="N",
-                        help="how many pages of a listing a catalog takes, twenty works to a page "
-                             "and one request each (default: %(default)s, at most 25)")
 
 
 def job_options(args: argparse.Namespace) -> dict:
     """What :func:`pspjournal.pipeline.run_job` is given for these arguments."""
     reading = {"down": "down", "rtl": "rtl", "ltr": "ltr"}.get(args.reading, "")
-    return {"pages": max(1, min(args.pages, MAX_PAGES)), "comic_options": ComicOptions(reading=reading)}
+    return {"comic_options": ComicOptions(reading=reading)}
 
 
 def self_test() -> int:

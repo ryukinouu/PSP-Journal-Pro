@@ -75,7 +75,7 @@ def test_without_a_machine_id_there_is_no_pro(monkeypatch, tmp_path):
     monkeypatch.setattr(pro, "_machine_id", lambda: None)
     (tmp_path / "Raven Suite").mkdir()
     (tmp_path / "Raven Suite" / "entitlement.json").write_text(SAMPLE, encoding="utf-8")
-    assert not pro.catalogs_allowed()
+    assert not pro.comics_allowed()
     assert "Supporters switch it on in Raven Suite" in pro.pro_message()
 
 

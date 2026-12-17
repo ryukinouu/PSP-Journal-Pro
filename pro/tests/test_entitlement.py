@@ -1,7 +1,7 @@
 # Part of PSP-Journal Pro. Copyright (C) 2026 Mahir Hassan. All rights reserved.
 # Not covered by the licence of the files outside this folder.
-"""Raven Suite Pro: the signature check and the entitlement, and catalogs
-being kept for supporters."""
+"""Raven Suite Pro: the signature check and the entitlement, and comics
+being kept for supporters while catalogs are for everyone."""
 
 import json
 import time
@@ -11,7 +11,7 @@ import pytest
 from journal_tests import FIXTURES
 from pspjournal_pro import entitlement as pro, jobs
 from pspjournal.bundle import BundleOptions
-from pspjournal.pipeline import Job, ProRequiredError, run_job
+from pspjournal.pipeline import CatalogResult, Job, run_job
 
 # RFC 8032's first test key: its secret half is published, so it signs the
 # test entitlements below (made with Node's crypto, not with this code).
@@ -117,37 +117,27 @@ def test_this_computer(monkeypatch, tmp_path):
     monkeypatch.setattr(pro, "_machine_id", lambda: "11111111-2222-3333-4444-555555555555")
     monkeypatch.setattr(pro, "PUBLIC_KEY", TEST_KEY)
     monkeypatch.setattr(pro.time, "time", lambda: ISSUED + 100)
-    assert not pro.catalogs_allowed()
+    assert not pro.comics_allowed()
     assert "Supporters switch it on in Raven Suite" in pro.pro_message()
     folder = tmp_path / "Raven Suite"
     folder.mkdir()
     (folder / "entitlement.json").write_text(VALID, encoding="utf-8")
-    assert pro.catalogs_allowed()
-    (folder / "entitlement.json").write_text(SPACED, encoding="utf-8")     # Pro, but not for catalogs
-    assert not pro.catalogs_allowed()
+    assert pro.comics_allowed()
+    (folder / "entitlement.json").write_text(SPACED, encoding="utf-8")     # Pro, but not for Read
+    assert not pro.comics_allowed()
     assert "could not be confirmed" in pro.pro_message()
     (folder / "entitlement.json").write_text(VALID, encoding="utf-8")
     monkeypatch.setattr(pro.time, "time", lambda: EXPIRES + 1)
-    assert not pro.catalogs_allowed()
+    assert not pro.comics_allowed()
     assert "so Pro is paused" in pro.pro_message()
     monkeypatch.setattr(pro, "_machine_id", lambda: None)              # no machine ID to be had
-    assert not pro.catalogs_allowed()
+    assert not pro.comics_allowed()
 
 
-class NoNetwork:
-    def __getattr__(self, name):
-        raise AssertionError("nothing may be fetched for a catalog without Pro")
-
-
-def test_no_catalog_without_pro(monkeypatch, tmp_path):
-    monkeypatch.setattr(jobs, "catalogs_allowed", lambda: False)
-    monkeypatch.setattr(jobs, "pro_message", lambda: "Catalogs are part of Raven Suite Pro.")
-    link = Job("catalog", listing="https://archiveofourown.org/tags/Fluff/works")
-    with pytest.raises(ProRequiredError, match="Raven Suite Pro"):
-        run_job(link, tmp_path, BundleOptions(), fetcher=NoNetwork())
-    with pytest.raises(ProRequiredError):
-        run_job(Job("file", file=FIXTURES / "listing_bookmarks.html"), tmp_path, BundleOptions())
-    assert not (tmp_path / "catalog").exists()
+def test_catalogs_need_no_pro(monkeypatch, tmp_path):
+    monkeypatch.setattr(jobs, "comics_allowed", lambda: False)
+    catalog = run_job(Job("file", file=FIXTURES / "listing_bookmarks.html"), tmp_path, BundleOptions())
+    assert isinstance(catalog, CatalogResult) and (tmp_path / "catalog").is_dir()
     # stories are for everyone
     story = run_job(Job("file", file=FIXTURES / "download.html"), tmp_path, BundleOptions())
     assert story.chapters >= 1

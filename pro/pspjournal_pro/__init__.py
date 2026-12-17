@@ -2,7 +2,6 @@
 # Not covered by the licence of the files outside this folder.
 """PSP-Journal Pro: what the Pro version adds to the downloader.
 
-    catalog.py      listing pages (a tag, a search, bookmarks) -> catalog files
     comic.py        a comic in a CBZ file or a folder: its chapters and their pictures
     comicpack.py    every page scaled and cut for the screen -> meta.txt, cNNN.pjc
     entitlement.py  Raven Suite Pro: is it switched on for this computer
@@ -17,10 +16,9 @@
 from pathlib import Path
 from typing import Optional
 
-from .catalog import describe_listing, listing_url
-from .jobs import run_comic, run_listing, run_saved_listing
+from .jobs import run_comic
 
-__all__ = ["describe_listing", "listing_url", "run_comic", "run_listing", "run_saved_listing", "reader"]
+__all__ = ["run_comic", "reader"]
 
 
 def reader() -> Optional[Path]:

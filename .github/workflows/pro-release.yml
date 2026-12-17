@@ -68,7 +68,7 @@ jobs:
         run: pyinstaller --noconfirm psp_journal.spec
       # the packaged program has to convert a comic it draws itself and open
       # its window (--self-test), convert a story and four books (an EPUB, a
-      # text file, a Kindle book, a Word document), refuse a catalog and a
+      # text file, a Kindle book, a Word document), make a catalog, refuse a
       # comic without Raven Suite Pro, write to a memory stick (a folder
       # here) unaided, and carry the reader app of its own version
       - name: Try the packaged program
@@ -87,17 +87,11 @@ jobs:
           test -f converted/A_Winter_Abroad/ch02.txt
           test -f converted/The_Short_Evening/ch02.txt
           test -f converted/The_Evening_Draft/ch02.txt
-          # Catalogs are part of Raven Suite Pro, and this machine has none: a catalog has to be
-          # refused, with the message that says why, and nothing made.
-          if dist/PSP-Journal.exe tests/fixtures/listing_tag.html -o converted > pro.log 2>&1; then
-            cat pro.log >> try.log
-            echo "a catalog was made without Raven Suite Pro" >> try.log
-            exit 1
-          fi
-          cat pro.log >> try.log
-          grep -q "Raven Suite Pro" pro.log
-          test ! -e converted/catalog/Works_in_Lighthouses.txt
-          # ... and so are manga and webtoons
+          # a page that lists works makes a catalog
+          dist/PSP-Journal.exe tests/fixtures/listing_tag.html -o converted 2>&1 | tee -a try.log
+          test -f converted/catalog/Works_in_Lighthouses.txt
+          # manga and webtoons come with Raven Suite Pro: a comic has to be refused,
+          # with the message that says why, and nothing made
           if dist/PSP-Journal.exe tests/fixtures/comic.cbz -o converted > pro.log 2>&1; then
             cat pro.log >> try.log
             echo "a comic was converted without Raven Suite Pro" >> try.log
@@ -213,15 +207,11 @@ jobs:
           test -f converted/A_Winter_Abroad/ch02.txt
           test -f converted/The_Short_Evening/ch02.txt
           test -f converted/The_Evening_Draft/ch02.txt
-          if "$exe" tests/fixtures/listing_tag.html -o converted > pro.log 2>&1; then
-            cat pro.log >> try.log
-            echo "a catalog was made without Raven Suite Pro" >> try.log
-            exit 1
-          fi
-          cat pro.log >> try.log
-          grep -q "Raven Suite Pro" pro.log
-          test ! -e converted/catalog/Works_in_Lighthouses.txt
-          # ... and so are manga and webtoons
+          # a page that lists works makes a catalog
+          "$exe" tests/fixtures/listing_tag.html -o converted 2>&1 | tee -a try.log
+          test -f converted/catalog/Works_in_Lighthouses.txt
+          # manga and webtoons come with Raven Suite Pro: a comic has to be refused,
+          # with the message that says why, and nothing made
           if "$exe" tests/fixtures/comic.cbz -o converted > pro.log 2>&1; then
             cat pro.log >> try.log
             echo "a comic was converted without Raven Suite Pro" >> try.log
@@ -305,15 +295,11 @@ jobs:
           test -f converted/A_Winter_Abroad/ch02.txt
           test -f converted/The_Short_Evening/ch02.txt
           test -f converted/The_Evening_Draft/ch02.txt
-          if "$app" tests/fixtures/listing_tag.html -o converted > pro.log 2>&1; then
-            cat pro.log >> try.log
-            echo "a catalog was made without Raven Suite Pro" >> try.log
-            exit 1
-          fi
-          cat pro.log >> try.log
-          grep -q "Raven Suite Pro" pro.log
-          test ! -e converted/catalog/Works_in_Lighthouses.txt
-          # ... and so are manga and webtoons
+          # a page that lists works makes a catalog
+          "$app" tests/fixtures/listing_tag.html -o converted 2>&1 | tee -a try.log
+          test -f converted/catalog/Works_in_Lighthouses.txt
+          # manga and webtoons come with Raven Suite Pro: a comic has to be refused,
+          # with the message that says why, and nothing made
           if "$app" tests/fixtures/comic.cbz -o converted > pro.log 2>&1; then
             cat pro.log >> try.log
             echo "a comic was converted without Raven Suite Pro" >> try.log

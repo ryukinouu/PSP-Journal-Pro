@@ -5,10 +5,10 @@
 # where it is in the tree: the comic view and browsing are built in, their
 # unit tests run with the others, and the scripted tours are the ones here.
 
-PRO_MODULES := catalog comic comicview
+PRO_MODULES := comic comicview
 OBJS    += $(PRO_MODULES:%=$(BUILD)/%.o)
 HEADERS += $(wildcard $(PRO)/src/*.h $(PRO)/src/*.inc $(PRO)/tests/*.inc)
-CORE    += $(PRO)/src/catalog.c $(PRO)/src/comic.c
+CORE    += $(PRO)/src/comic.c
 # libjpeg decodes the pictures of a comic (Debian/Ubuntu: libjpeg-dev; MSYS2:
 # mingw-w64-ucrt-x86_64-libjpeg-turbo)
 PRO_LIBS   := -ljpeg
@@ -24,7 +24,7 @@ $(BUILD)/%.o: $(PRO)/src/%.c $(HEADERS) | $(BUILD)
 $(BUILD)/samples: | $(BUILD)
 	rm -rf $@
 	mkdir -p $@
-	cp -r tests/sample_story $(PRO)/tests/sample_catalog $(PRO)/tests/sample_comic $(PRO)/tests/sample_webtoon $@/
+	cp -r tests/sample_story tests/sample_catalog $(PRO)/tests/sample_comic $(PRO)/tests/sample_webtoon $@/
 
 # End-to-end test: plays $(PRO)/tests/autotest.txt against the sample story and the
 # sample catalogs with no window (SDL's dummy video driver), then compares
@@ -36,12 +36,12 @@ shots: $(BUILD)/pspjournal
 	rm -rf build/shots
 	mkdir -p build/shots/books build/shots/catalog
 	cp -r tests/sample_story build/shots/books/Sample_Story
-	cp $(PRO)/tests/sample_catalog/*.txt build/shots/catalog/
-	cp $(PRO)/tests/autotest.txt build/shots/autotest.txt
+	cp tests/sample_catalog/*.txt build/shots/catalog/
+	cp tests/autotest.txt build/shots/autotest.txt
 	SDL_VIDEODRIVER=dummy SDL_RENDER_DRIVER=software $(BUILD)/pspjournal build/shots
 	test -f build/shots/shots/done.txt
-	diff -u --strip-trailing-cr $(PRO)/tests/autotest.expected build/shots/shots/states.txt
-	diff -u --strip-trailing-cr $(PRO)/tests/requests.expected build/shots/shots/requests.txt
+	diff -u --strip-trailing-cr tests/autotest.expected build/shots/shots/states.txt
+	diff -u --strip-trailing-cr tests/requests.expected build/shots/shots/requests.txt
 	test ! -e build/shots/books/Sample_Story
 	test -d build/shots/books
 	test "$$(ls build/shots/catalog)" = Bookmarks_by_harrow_reader.txt

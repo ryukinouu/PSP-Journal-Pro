@@ -1,19 +1,19 @@
 # PSP-Journal Pro
 
 What the Pro version of PSP-Journal adds to the open-source one: comics (manga,
-manhwa, manhua and webtoons) and catalogs to browse on the PSP.
+manhwa, manhua and webtoons).
 
 Copyright (C) 2026 Mahir Hassan. All rights reserved. The files in this folder are
 not covered by the licence of the files outside it.
 
 | Folder | What it is |
 | --- | --- |
-| `pspjournal_pro/` | The downloader's part: catalogs from listing pages, comics converted for the screen, the Raven Suite Pro check, and what these add to the window and the command line. `pspjournal/edition.py` finds it. |
-| `psp_reader/src/` | The reader's part: the comic view and browsing. `psp_reader/Makefile` and `desktop.mk` build it in where it is in the tree (`-DRAVEN_PRO`). |
+| `pspjournal_pro/` | The downloader's part: comics converted for the screen, the Raven Suite Pro check, and what these add to the window and the command line. `pspjournal/edition.py` finds it. |
+| `psp_reader/src/` | The reader's part: the comic view. `psp_reader/Makefile` and `desktop.mk` build it in where it is in the tree (`-DRAVEN_PRO`). |
 | `psp_reader/tests/` | The reader's unit tests, scripted tours and samples for these. |
 | `tests/` | The downloader's tests for these. |
-| `tools/` | The scripts that make the samples. |
-| `docs/FORMAT.md` | The file formats of comics and catalogs. |
+| `tools/` | The script that makes the sample comics. |
+| `docs/FORMAT.md` | The file format of comics. |
 
 ```sh
 python -m pytest tests pro/tests             # both versions' tests

@@ -25,10 +25,9 @@ from journal_tests import *  # noqa: E402,F401,F403
 
 @pytest.fixture(autouse=True)
 def pro_is_switched_on(monkeypatch):
-    """Tests make catalogs and convert comics as a supporter would: whether
+    """Tests convert comics as a supporter would: whether
     this computer has Raven Suite Pro does not matter (test_entitlement.py
     and test_comic.py try both ways)."""
     from pspjournal_pro import jobs
 
-    monkeypatch.setattr(jobs, "catalogs_allowed", lambda: True)
     monkeypatch.setattr(jobs, "comics_allowed", lambda: True)

@@ -5,11 +5,9 @@
  * The Pro version's part of the application (psp_reader/src/main.c), which
  * includes three files where it is built with RAVEN_PRO: this one for what
  * has to be known before the application's state is laid out, app_fields.inc
- * for what that state has more of, and app_screens.inc for the screens: the
- * comic view for chapters that are pictures, and browsing (catalogs, the
- * works of one, a work's page).
+ * for what that state has more of, and app_screens.inc for the screen of the
+ * comic view, for chapters that are pictures.
  */
-#include "catalog.h"
 #include "comicview.h"
 
 /* What the options panel says after the version: the downloader tells the two
@@ -24,10 +22,7 @@
 
 enum {
     SCREEN_COMIC = SCREEN_MORE,                         /* a chapter of pictures */
-    SCREEN_BROWSE, SCREEN_CATALOG, SCREEN_WORK,         /* catalogs of stories that are not on the PSP */
 };
-
-enum { CONFIRM_CATALOG = CONFIRM_MORE };
 
 /* The three ways a comic is shown (comicview.h): as a choice, and in a sentence. */
 static const char *const comic_layouts[COMIC_LAYOUTS] = {"Vertical reading", "Side-by-side", "Full width"};

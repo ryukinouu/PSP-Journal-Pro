@@ -1,10 +1,8 @@
 # Part of PSP-Journal Pro. Copyright (C) 2026 Mahir Hassan. All rights reserved.
 # Not covered by the licence of the files outside this folder.
-"""The jobs that are the Pro version's: a catalog from a listing, and a comic.
-
-:func:`pspjournal.pipeline.run_job` hands them over.  Each asks first whether
-Raven Suite Pro is on for this computer (:mod:`.entitlement`), before anything
-is fetched or converted.
+"""The job that is the Pro version's: a comic.  :func:`pspjournal.pipeline.run_job`
+hands it over.  It asks first whether Raven Suite Pro is on for this computer
+(:mod:`.entitlement`), before anything is converted.
 """
 
 from __future__ import annotations
@@ -12,68 +10,21 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Callable, Optional
 
-from bs4 import BeautifulSoup
-
 from pspjournal.ao3 import AO3Error
-from pspjournal.bundle import BundleOptions
-from pspjournal.fetch import Fetcher
-from pspjournal.pipeline import CatalogResult, ComicResult, ProRequiredError
+from pspjournal.pipeline import ComicResult, ProRequiredError
 
-from .catalog import (DEFAULT_PAGES, Catalog, build_catalog, looks_like_listing, parse_listing,
-                      write_catalog)
 from .comic import is_comic_folder, open_comic
 from .comicpack import ComicOptions, write_comic
-from .entitlement import catalogs_allowed, comics_allowed, pro_message
+from .entitlement import comics_allowed, pro_message
 
-__all__ = ["run_listing", "run_saved_listing", "run_comic"]
+__all__ = ["run_comic"]
 
 StatusCallback = Callable[[str], None]
-Keep = Callable[[Callable[[Path], CatalogResult]], CatalogResult]
-
-
-def _require_catalogs() -> None:
-    if not catalogs_allowed():
-        raise ProRequiredError(pro_message())
 
 
 def _require_comics() -> None:
     if not comics_allowed():
         raise ProRequiredError(pro_message("Manga and webtoons"))
-
-
-def _save_catalog(catalog: Catalog, out_root: Path, options: BundleOptions,
-                  say: StatusCallback) -> CatalogResult:
-    result = write_catalog(catalog, out_root, options.ascii_punctuation)
-    say(f"Saved the catalog “{result.name}” ({result.works} works).")
-    return result
-
-
-def run_listing(listing: str, fetcher: Optional[Fetcher], pages: Optional[int],
-                options: BundleOptions, say: StatusCallback,
-                on_progress: Optional[Callable[[int, int], None]], keep: Keep) -> CatalogResult:
-    """Read up to ``pages`` pages of the listing and write a catalog.  ``keep``
-    writes it where catalogs go: on the PSP, or on the computer if that fails."""
-    _require_catalogs()
-    fetcher = fetcher or Fetcher(on_status=say)
-    catalog = build_catalog(listing, fetcher, pages or DEFAULT_PAGES, on_status=say,
-                            on_progress=on_progress)
-    return keep(lambda root: _save_catalog(catalog, root, options, say))
-
-
-def run_saved_listing(html: bytes, options: BundleOptions, say: StatusCallback,
-                      keep: Keep) -> Optional[CatalogResult]:
-    """A listing page saved from the browser makes a catalog, one page long.
-    None when the page is no listing."""
-    # (the quick look first: a long story is not parsed twice to find out)
-    if b"blurb" in html and b'id="workskin"' not in html and b'id="preface"' not in html:
-        soup = BeautifulSoup(html, "html.parser")
-        if looks_like_listing(soup):
-            _require_catalogs()
-            page = parse_listing(soup)
-            catalog = Catalog(page.title, "", page.blurbs, total=page.total, pages=1,
-                              skipped=page.skipped, complete=not page.next_url)
-            return keep(lambda root: _save_catalog(catalog, root, options, say))
-    return None
 
 
 def run_comic(path: Path, comics_root: Path, options: Optional[ComicOptions], say: StatusCallback,
