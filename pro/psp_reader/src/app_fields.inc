@@ -1,5 +1,4 @@
-/* Part of PSP-Journal Pro. Copyright (C) 2026 Mahir Hassan. All rights reserved.
- * Not covered by the licence of the files outside this folder. */
+/* Part of PSP-Journal Pro. Copyright (C) 2026 Mahir Hassan. Licensed under GPL-3.0-or-later (see LICENSE). */
 
     /* (inside the application's state, see app_types.inc) */
     ComicView comic;        /* a chapter of a comic (a->chapter says which) */

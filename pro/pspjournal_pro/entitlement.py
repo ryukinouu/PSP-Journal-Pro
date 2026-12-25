@@ -1,5 +1,4 @@
-# Part of PSP-Journal Pro. Copyright (C) 2026 Mahir Hassan. All rights reserved.
-# Not covered by the licence of the files outside this folder.
+# Part of PSP-Journal Pro. Copyright (C) 2026 Mahir Hassan. Licensed under GPL-3.0-or-later (see LICENSE).
 """Raven Suite Pro: are comics switched on for this computer?
 
 Manga and webtoons are part of Raven Suite Pro, the thank-you for people who
@@ -7,7 +6,7 @@ support the project.  A supporter enters their key once in Raven Suite (the hub 
 installs PSP-Journal); Raven Suite then keeps a small signed file,
 ``entitlement.json``, that names this computer and the features and is good
 for 30 days.  Here that file is only read and its signature checked: nothing
-is sent anywhere.  It is in the folder ``Raven Suite`` of the user's
+is sent anywhere.  It is in the folder ``Raven Suite`` of this account's
 configuration folder (:func:`pspjournal.paths.user_config_dir`):
 
     Windows  %APPDATA%\\Raven Suite\\entitlement.json

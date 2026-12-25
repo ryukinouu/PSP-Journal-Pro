@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-# Part of PSP-Journal Pro. Copyright (C) 2026 Mahir Hassan. All rights reserved.
-# Not covered by the licence of the files outside this folder.
+# Part of PSP-Journal Pro. Copyright (C) 2026 Mahir Hassan. Licensed under GPL-3.0-or-later (see LICENSE).
 """Developer helper: rebuild the comics that the reader's tests read.
 
 The folders pro/psp_reader/tests/sample_comic/ (pages, read from right to left)

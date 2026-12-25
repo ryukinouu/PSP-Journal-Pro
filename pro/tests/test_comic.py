@@ -1,5 +1,4 @@
-# Part of PSP-Journal Pro. Copyright (C) 2026 Mahir Hassan. All rights reserved.
-# Not covered by the licence of the files outside this folder.
+# Part of PSP-Journal Pro. Copyright (C) 2026 Mahir Hassan. Licensed under GPL-3.0-or-later (see LICENSE).
 """Comics: CBZ files and folders of pictures, made ready for the PSP's screen."""
 
 from __future__ import annotations

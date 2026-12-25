@@ -1,5 +1,4 @@
-# Part of PSP-Journal Pro. Copyright (C) 2026 Mahir Hassan. All rights reserved.
-# Not covered by the licence of the files outside this folder.
+# Part of PSP-Journal Pro. Copyright (C) 2026 Mahir Hassan. Licensed under GPL-3.0-or-later (see LICENSE).
 
 # The Pro version's part of psp_reader/desktop.mk, which includes this file
 # where it is in the tree: the comic view and browsing are built in, their

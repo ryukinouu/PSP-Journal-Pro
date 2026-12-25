@@ -3,8 +3,8 @@
 What the Pro version of PSP-Journal adds to the open-source one: comics (manga,
 manhwa, manhua and webtoons).
 
-Copyright (C) 2026 Mahir Hassan. All rights reserved. The files in this folder are
-not covered by the licence of the files outside it.
+Copyright (C) 2026 Mahir Hassan. Licensed under GPL-3.0-or-later, like the rest
+of the repository (see LICENSE).
 
 | Folder | What it is |
 | --- | --- |

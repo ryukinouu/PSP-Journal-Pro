@@ -1,5 +1,4 @@
-# Part of PSP-Journal Pro. Copyright (C) 2026 Mahir Hassan. All rights reserved.
-# Not covered by the licence of the files outside this folder.
+# Part of PSP-Journal Pro. Copyright (C) 2026 Mahir Hassan. Licensed under GPL-3.0-or-later (see LICENSE).
 """What the Pro version adds to the window (pspjournal/gui.py): a button for
 a comic's folder, and a choice under the others."""
 

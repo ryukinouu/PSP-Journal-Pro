@@ -1,5 +1,4 @@
-# Part of PSP-Journal Pro. Copyright (C) 2026 Mahir Hassan. All rights reserved.
-# Not covered by the licence of the files outside this folder.
+# Part of PSP-Journal Pro. Copyright (C) 2026 Mahir Hassan. Licensed under GPL-3.0-or-later (see LICENSE).
 """The job that is the Pro version's: a comic.  :func:`pspjournal.pipeline.run_job`
 hands it over.  It asks first whether Raven Suite Pro is on for this computer
 (:mod:`.entitlement`), before anything is converted.
